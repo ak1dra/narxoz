@@ -1,13 +1,30 @@
 import "dotenv/config";
-import { PrismaClient } from "../src/generated/prisma/client";
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient as SqlitePrismaClient } from "../src/generated/prisma/client";
+import { PrismaClient as PostgresPrismaClient } from "../src/generated/prisma-pg/client";
 
-const databaseUrl = process.env.DATABASE_URL ?? "file:./dev.db";
-const filename = databaseUrl.replace(/^file:/, "");
+type AppPrismaClient = SqlitePrismaClient;
 
-const prisma = new PrismaClient({
-  adapter: new PrismaBetterSqlite3({ url: filename }),
-});
+function getConnectionString(): string {
+  const value = process.env.DATABASE_URL;
+  if (!value) {
+    throw new Error("DATABASE_URL is required");
+  }
+  return value;
+}
+
+const connectionString = getConnectionString();
+
+const prisma: AppPrismaClient = connectionString.startsWith("file:")
+  ? new SqlitePrismaClient({
+      adapter: new PrismaBetterSqlite3({
+        url: connectionString.replace(/^file:/, ""),
+      }),
+    })
+  : new PostgresPrismaClient({
+      adapter: new PrismaPg({ connectionString }),
+    }) as unknown as AppPrismaClient;
 
 async function main() {
   console.log("Seeding database...");

@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma-pg"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Teacher {
+  id          String   @id @default(uuid())
+  name        String
+  rank        String
+  position    String
+  description String?
+  imageUrl    String?
+  category    String
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PageContent {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model Contact {
+  id    String  @id @default(uuid())
+  type  String
+  value String
+  label String?
+}
+
+model Inquiry {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  topic     String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AdminSetting {
+  key   String @id
+  value String
+}
+
+model News {
+  id        String   @id @default(uuid())
+  title     String
+  content   String
+  imageUrl  String?
+  createdAt DateTime @default(now())
+}
+
+model Gallery {
+  id       String  @id @default(uuid())
+  imageUrl String
+  caption  String?
+  order    Int     @default(0)
+}
+
+model DocumentFile {
+  id       String @id @default(uuid())
+  title    String
+  fileUrl  String
+  category String
+}

@@ -19,7 +19,9 @@ export function Header({ locale }: { locale: Locale }) {
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const dropdownTimeout = useRef<ReturnType<typeof setTimeout>>();
+  const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  );
   const nav = t("nav", locale);
 
   useEffect(() => {
